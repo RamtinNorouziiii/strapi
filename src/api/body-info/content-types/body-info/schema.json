@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "body_infos",
+  "info": {
+    "singularName": "body-info",
+    "pluralName": "body-infos",
+    "displayName": "Body Info"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "gender": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Male",
+        "Female",
+        "Nonbinary"
+      ]
+    },
+    "height": {
+      "type": "integer",
+      "required": true
+    },
+    "weight": {
+      "type": "integer",
+      "required": true
+    },
+    "birthday": {
+      "type": "date"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "body_infos"
+    },
+    "foreheadColor": {
+      "type": "json"
+    },
+    "cheekColor": {
+      "type": "json"
+    },
+    "chinColor": {
+      "type": "json"
+    },
+    "averageSkinColor": {
+      "type": "json"
+    }
+  }
+}

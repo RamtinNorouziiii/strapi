@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "style_analyses",
+  "info": {
+    "singularName": "style-analysis",
+    "pluralName": "style-analyses",
+    "displayName": "Style Analysis"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "skinUndertone": {
+      "type": "text"
+    },
+    "colorPalette": {
+      "type": "json"
+    },
+    "bodyShape": {
+      "type": "text"
+    },
+    "bestPants": {
+      "type": "json"
+    },
+    "bestTops": {
+      "type": "json"
+    },
+    "bestJackets": {
+      "type": "json"
+    },
+    "extraRecommendations": {
+      "type": "richtext"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "style_analyses"
+    }
+  }
+}

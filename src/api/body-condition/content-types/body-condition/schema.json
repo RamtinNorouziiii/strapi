@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "body_conditions",
+  "info": {
+    "singularName": "body-condition",
+    "pluralName": "body-conditions",
+    "displayName": "Body Condition"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "pregnant": {
+      "type": "boolean"
+    },
+    "postSurgery": {
+      "type": "boolean"
+    },
+    "hijab": {
+      "type": "boolean"
+    },
+    "other": {
+      "type": "text"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "body_conditions"
+    }
+  }
+}

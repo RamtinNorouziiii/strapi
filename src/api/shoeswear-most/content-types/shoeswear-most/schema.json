@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shoeswear_mosts",
+  "info": {
+    "singularName": "shoeswear-most",
+    "pluralName": "shoeswear-mosts",
+    "displayName": "shoeswear most"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "shoes": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Sneakers",
+        "Flats",
+        "Heels",
+        "Boots"
+      ]
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "shoeswear_mosts"
+    }
+  }
+}

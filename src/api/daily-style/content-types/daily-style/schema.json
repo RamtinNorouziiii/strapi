@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "daily_styles",
+  "info": {
+    "singularName": "daily-style",
+    "pluralName": "daily-styles",
+    "displayName": "daily style"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "style": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Feminine",
+        "Casual",
+        "Minimal",
+        "Trendy"
+      ]
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "daily_styles"
+    }
+  }
+}

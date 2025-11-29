@@ -1,0 +1,118 @@
+{
+  "kind": "collectionType",
+  "collectionName": "up_users",
+  "info": {
+    "name": "user",
+    "description": "",
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "User"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "unique": true,
+      "configurable": false,
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "minLength": 6,
+      "configurable": false,
+      "required": true
+    },
+    "provider": {
+      "type": "string",
+      "configurable": false
+    },
+    "password": {
+      "type": "password",
+      "minLength": 6,
+      "configurable": false,
+      "private": true,
+      "searchable": false
+    },
+    "resetPasswordToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true,
+      "searchable": false
+    },
+    "confirmationToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true,
+      "searchable": false
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.role",
+      "inversedBy": "users",
+      "configurable": false
+    },
+    "body_conditions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::body-condition.body-condition",
+      "mappedBy": "users_permissions_user"
+    },
+    "body_infos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::body-info.body-info",
+      "mappedBy": "user"
+    },
+    "daily_styles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::daily-style.daily-style",
+      "mappedBy": "users_permissions_user"
+    },
+    "photo_uploads": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::photo-upload.photo-upload",
+      "mappedBy": "user"
+    },
+    "preference_answers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::preference-answer.preference-answer",
+      "mappedBy": "users_permissions_user"
+    },
+    "shoeswear_mosts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shoeswear-most.shoeswear-most",
+      "mappedBy": "users_permissions_user"
+    },
+    "style_analyses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::style-analysis.style-analysis",
+      "mappedBy": "users_permissions_user"
+    },
+    "style_selections": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::style-selection.style-selection",
+      "mappedBy": "users_permissions_user"
+    }
+  }
+}

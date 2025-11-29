@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "style_selections",
+  "info": {
+    "singularName": "style-selection",
+    "pluralName": "style-selections",
+    "displayName": "Style Selection"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "selectedStyles": {
+      "type": "json",
+      "required": true
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "style_selections"
+    }
+  }
+}

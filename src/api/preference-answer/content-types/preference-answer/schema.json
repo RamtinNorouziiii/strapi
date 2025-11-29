@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "preference_answers",
+  "info": {
+    "singularName": "preference-answer",
+    "pluralName": "preference-answers",
+    "displayName": "Preference Answer"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "style": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Fitted",
+        "Regular",
+        "Oversized"
+      ]
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "preference_answers"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "photo_uploads",
+  "info": {
+    "singularName": "photo-upload",
+    "pluralName": "photo-uploads",
+    "displayName": "Photo Upload"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "outlineData": {
+      "type": "json",
+      "required": false
+    },
+    "adjustedPhoto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "photo_uploads"
+    }
+  }
+}
