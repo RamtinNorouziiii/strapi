@@ -600,12 +600,11 @@ export interface ApiPreferenceAnswerPreferenceAnswer
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    style: Schema.Attribute.Enumeration<['Fitted', 'Regular', 'Oversized']> &
-      Schema.Attribute.Required;
+    style: Schema.Attribute.JSON & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    users_permissions_user: Schema.Attribute.Relation<
+    user: Schema.Attribute.Relation<
       'manyToOne',
       'plugin::users-permissions.user'
     >;

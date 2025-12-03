@@ -12,15 +12,11 @@
   "pluginOptions": {},
   "attributes": {
     "style": {
-      "type": "enumeration",
-      "required": true,
-      "enum": [
-        "Fitted",
-        "Regular",
-        "Oversized"
-      ]
+      "type": "json",
+      "required": true
+     
     },
-    "users_permissions_user": {
+    "user": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "plugin::users-permissions.user",
