@@ -1,0 +1,13 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_summaries",
+  "info": {
+    "singularName": "user-summary",
+    "pluralName": "user-summaries",
+    "displayName": "User Summary"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {}
+}

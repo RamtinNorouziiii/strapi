@@ -488,6 +488,20 @@ export interface ApiBodyInfoBodyInfo extends Struct.CollectionTypeSchema {
     gender: Schema.Attribute.Enumeration<['Male', 'Female', 'Nonbinary']> &
       Schema.Attribute.Required;
     height: Schema.Attribute.Integer & Schema.Attribute.Required;
+    lightness: Schema.Attribute.Enumeration<
+      [
+        'veryFair',
+        'Fair',
+        'light-medium',
+        'medium',
+        'medium-tan',
+        'tan',
+        'deep',
+        'veryDeep',
+        'Light',
+        'extremlyDeep',
+      ]
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -495,6 +509,7 @@ export interface ApiBodyInfoBodyInfo extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    skinTone: Schema.Attribute.Enumeration<['Warm', 'Neutral', 'Cool']>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -716,6 +731,33 @@ export interface ApiStyleSelectionStyleSelection
       'manyToOne',
       'plugin::users-permissions.user'
     >;
+  };
+}
+
+export interface ApiUserSummaryUserSummary extends Struct.CollectionTypeSchema {
+  collectionName: 'user_summaries';
+  info: {
+    displayName: 'User Summary';
+    pluralName: 'user-summaries';
+    singularName: 'user-summary';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::user-summary.user-summary'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1268,6 +1310,7 @@ declare module '@strapi/strapi' {
       'api::shoeswear-most.shoeswear-most': ApiShoeswearMostShoeswearMost;
       'api::style-analysis.style-analysis': ApiStyleAnalysisStyleAnalysis;
       'api::style-selection.style-selection': ApiStyleSelectionStyleSelection;
+      'api::user-summary.user-summary': ApiUserSummaryUserSummary;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

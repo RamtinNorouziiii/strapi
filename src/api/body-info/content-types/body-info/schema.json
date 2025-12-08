@@ -48,6 +48,14 @@
     },
     "averageSkinColor": {
       "type": "json"
-    }
+    },
+    "skinTone": {
+  "type": "enumeration",
+  "enum": ["Warm", "Neutral", "Cool"]
+},
+    "lightness": {
+  "type": "enumeration",
+  "enum": ["veryFair", "Fair", "light-medium","medium","medium-tan","tan","deep","veryDeep","Light","extremlyDeep"]
+}
   }
 }
